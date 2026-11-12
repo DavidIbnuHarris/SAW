@@ -1,0 +1,21 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class ImportanceAnswer extends Model
+{
+    protected $guarded = ['id'];
+
+    public function respondent(): BelongsTo
+    {
+        return $this->belongsTo(Respondent::class);
+    }
+
+    public function criterion(): BelongsTo
+    {
+        return $this->belongsTo(Criterion::class);
+    }
+}
