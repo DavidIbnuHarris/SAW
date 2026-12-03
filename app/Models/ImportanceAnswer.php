@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class ImportanceAnswer extends Model
 {
     protected $guarded = ['id'];
+    protected $fillable = ['respondent_id', 'criterion_id', 'value'];
 
     public function respondent(): BelongsTo
     {

@@ -3,52 +3,39 @@
 namespace App\Http\Controllers;
 
 use App\Models\Respondent;
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
 
 class RespondentController extends Controller
 {
     public function index()
     {
-        // Mengurutkan dari yang terbaru
-        $respondents = Respondent::latest()->get(); 
+        $respondents = Respondent::orderBy('id', 'desc')->paginate(15);
+
         return view('respondents.index', compact('respondents'));
     }
 
-    public function create()
+    public function sync()
     {
-        return view('respondents.create');
-    }
+        try {
+            Artisan::call('spk:sync-form');
+            $output = trim(Artisan::output());
 
-    public function store(Request $request)
-    {
-        $validated = $request->validate([
-            'name' => 'required|string|max:100',
-            'identifier' => 'nullable|string|max:50',
-        ]);
-
-        Respondent::create($validated);
-        return redirect()->route('respondents.index')->with('success', 'Data responden berhasil ditambahkan.');
-    }
-
-    public function edit(Respondent $respondent)
-    {
-        return view('respondents.edit', compact('respondent'));
-    }
-
-    public function update(Request $request, Respondent $respondent)
-    {
-        $validated = $request->validate([
-            'name' => 'required|string|max:100',
-            'identifier' => 'nullable|string|max:50',
-        ]);
-
-        $respondent->update($validated);
-        return redirect()->route('respondents.index')->with('success', 'Data responden berhasil diperbarui.');
+            return redirect()
+                ->route('respondents.index')
+                ->with('success', $output !== '' ? $output : 'Sinkronisasi Google Form selesai.');
+        } catch (\Exception $e) {
+            return redirect()
+                ->route('respondents.index')
+                ->with('error', 'Gagal melakukan sinkronisasi: ' . $e->getMessage());
+        }
     }
 
     public function destroy(Respondent $respondent)
     {
         $respondent->delete();
-        return redirect()->route('respondents.index')->with('success', 'Data responden berhasil dihapus.');
+
+        return redirect()
+            ->route('respondents.index')
+            ->with('success', 'Data responden berhasil dihapus.');
     }
 }

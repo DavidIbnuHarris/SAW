@@ -19,7 +19,7 @@
                     
                     <!-- Tambahan Menu SPK -->
                     <x-nav-link :href="route('providers.index')" :active="request()->routeIs('providers.*')">
-                        {{ __('Provider') }}
+                        {{ __('Alternatif') }}
                     </x-nav-link>
                     <x-nav-link :href="route('criteria.index')" :active="request()->routeIs('criteria.*')">
                         {{ __('Kriteria') }}
@@ -89,7 +89,7 @@
 
                 <!-- Tambahan Menu SPK Mobile -->
                 <x-responsive-nav-link :href="route('providers.index')" :active="request()->routeIs('providers.*')">
-                    {{ __('Provider') }}
+                    {{ __('Alternatif') }}
                 </x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('criteria.index')" :active="request()->routeIs('criteria.*')">
                     {{ __('Kriteria') }}
